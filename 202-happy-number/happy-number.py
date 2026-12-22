@@ -1,18 +1,15 @@
 class Solution:
     def isHappy(self, n: int) -> bool:
-        def get_next(num: int) -> int:
+        s_n = str(n)
+        total = 0
+        seen = set()
+
+        while n != 1 and n not in seen:
+            seen.add(n)
             total = 0
-            while num > 0:
-                digit = num % 10
-                total += digit * digit
-                num //= 10
-            return total
+            for i in s_n:
+                total += int(i) ** 2
+            n = total
+            s_n = str(n)
 
-        slow = n
-        fast = get_next(n)
-
-        while fast != 1 and slow != fast:
-            slow = get_next(slow)
-            fast = get_next(get_next(fast))
-
-        return fast == 1
+        return n == 1
